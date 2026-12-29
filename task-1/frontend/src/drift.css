@@ -1,0 +1,129 @@
+.driftTile {
+  cursor: zoom-in;
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.edu .driftTile .plotPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+.driftTile .delta {
+  right: 46px;
+}
+.edu button.specular.expandChart {
+  position: absolute;
+  top: -3px;
+  right: 0;
+  border-radius: 9px;
+  padding: 8px;
+  color: #b7c1ec;
+  background: #ffffff09;
+}
+.expandChart svg {
+  width: 16px;
+  height: 16px;
+}
+.edu .expandChart:hover {
+  background: #ffffff21;
+  color: white;
+}
+.chartDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 75vw;
+  height: 75vh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  overflow: visible;
+  border: 0;
+  color: #f4f4fa;
+  padding: 0;
+}
+.chartDialog::backdrop {
+  background: rgba(11, 11, 12, 0.68);
+  backdrop-filter: blur(5px);
+}
+body:has(.chartDialog[open]) {
+  overflow: hidden;
+}
+.chartSheet {
+  background: var(--surface);
+  height: 100%;
+  border: 1px solid #484858;
+  border-radius: 20px;
+  box-shadow: 0 24px 100px #000c;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  gap: 18px;
+}
+.driftHead,
+.driftRow,
+.subjectDetail > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chartSheet .driftHead h2 {
+  font-size: 22px;
+  margin: 5px 0 0;
+}
+.driftHead small {
+  color: var(--mint);
+}
+.driftBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(272px, 30%);
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+.largePlot,
+.driftDetails {
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.driftDetails {
+  padding: 18px;
+  background: #ffffff06;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.driftRow,
+.subjectDetail {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  font-size: 13px;
+}
+.driftRow b {
+  color: var(--mint);
+}
+.subjectDetail > div {
+  margin-top: 9px;
+  font-variant-numeric: tabular-nums;
+}
+.driftDetails p {
+  margin-top: 18px;
+  color: #d6d9ea;
+}
+@media (max-width: 960px) {
+  .driftBody {
+    display: block;
+    overflow: auto;
+  }
+  .largePlot {
+    height: 320px;
+  }
+  .chartSheet {
+    padding: 14px;
+  }
+}
